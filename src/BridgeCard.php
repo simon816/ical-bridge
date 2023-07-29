@@ -124,7 +124,7 @@ CARD;
     private static function getFormHeader($bridgeClassName, $isHttps = false, $parameterName = '')
     {
         $form = <<<EOD
-            <form method="GET" action="?">
+            <form method="GET" onsubmit="return ical_generate_link(this)">
                 <input type="hidden" name="action" value="display" />
                 <input type="hidden" name="bridge" value="{$bridgeClassName}" />
 EOD;
@@ -208,7 +208,7 @@ This bridge is not fetching its content through a secure connection</div>';
         }
 
         if ($isActive) {
-            $form .= '<button type="submit" formtarget="_blank">Generate calendar</button>';
+            $form .= '<button type="submit">Copy calendar link</button>';
         } else {
             $form .= '<span style="font-weight: bold;">Inactive</span>';
         }

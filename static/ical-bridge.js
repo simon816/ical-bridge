@@ -47,3 +47,10 @@ function icalbridge_toggle_bridge(){
         bridge.getElementsByClassName('showmore-box')[0].checked = true;
     }
 }
+
+function ical_generate_link(form) {
+    var query = new URLSearchParams(new FormData(form));
+    var url = window.location.origin + "/?" + query;
+    navigator.clipboard.writeText(url);
+    return false;
+}
