@@ -7,6 +7,8 @@ class CalEvent
 
     protected $startTime = null;
     protected $endTime = null;
+    protected $startDate = null;
+    protected $endDate = null;
     protected $summary = null;
     protected $description = null;
     protected $location = null;
@@ -27,6 +29,16 @@ class CalEvent
     public function endTime()
     {
         return $this->endTime;
+    }
+
+    public function startDate()
+    {
+        return $this->startDate;
+    }
+
+    public function endDate()
+    {
+        return $this->endDate;
     }
 
     public function summary()
@@ -60,6 +72,8 @@ class CalEvent
             [
                 'startTime' => $this->startTime,
                 'endTime' => $this->endTime,
+                'startDate' => $this->startDate,
+                'endDate' => $this->endDate,
                 'summary' => $this->summary,
                 'description' => $this->description,
                 'location' => $this->location,

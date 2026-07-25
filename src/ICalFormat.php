@@ -83,9 +83,16 @@ class ICalFormat
             }
             if ($val = $event->startTime()) {
                 $this->addDT($eventobj, 'DTSTART', $val);
+            } elseif ($val = $event->startDate()) {
+                $this->addDate($eventobj, 'DTSTART', $val);
             }
             if ($val = $event->endTime()) {
                 $this->addDT($eventobj, 'DTEND', $val);
+            } elseif ($val = $event->endDate()) {
+                // ical format end date is not inclusive of the range, we make it more obvious by making it inclusive,
+                // so need to add 1 day
+                $val = \ZDateHelper::addDate($val, 0, 0, 0, 0, 1, 0);
+                $this->addDate($eventobj, 'DTEND', $val);
             }
             if ($val = $event->uid()) {
                 $this->addText($eventobj, 'UID', $val);
@@ -109,6 +116,11 @@ class ICalFormat
     private function addDT(\ZCiCalNode $event, string $label, int $value = null)
     {
         $event->addNode(new \ZCiCalDataNode($label . ":" . \ZDateHelper::toiCalDateTime($value)));
+    }
+
+    private function addDate(\ZCiCalNode $event, string $label, int $value)
+    {
+        $event->addNode(new \ZCiCalDataNode($label . ";VALUE=DATE:" . \ZDateHelper::toiCalDate($value)));
     }
 
     private function addProp(\ZCiCal $cal, string $label, string $value)
