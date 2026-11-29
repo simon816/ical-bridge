@@ -1,4 +1,4 @@
-FROM php:8.1.11-fpm
+FROM php:8.4-fpm
 
 LABEL description="RSS-Bridge but for iCalendar."
 LABEL repository="https://github.com/simon816/ical-bridge"
